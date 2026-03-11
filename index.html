@@ -3,212 +3,218 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Artifacts and Attention Sinks Project Page</title>
+    <title>Artifacts and Attention Sinks</title>
     <style>
+        :root {
+            --bg: #f7f8fc;
+            --card: #ffffff;
+            --text: #1a1d26;
+            --muted: #586174;
+            --primary: #3758f9;
+            --border: #e4e8f3;
+            --accent: #eef2ff;
+        }
+        * { box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.65;
+            color: var(--text);
             margin: 0;
-            background-color: #fdfdfd;
+            background: var(--bg);
         }
         .container {
-            max-width: 900px;
-            margin: 2em auto;
-            padding: 0 20px;
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 28px 20px 64px;
         }
-        h1, h2, h3 {
-            font-weight: 500;
-            line-height: 1.2;
-            color: #111;
+        .hero {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 32px;
+            box-shadow: 0 8px 28px rgba(22, 29, 50, 0.06);
+            margin-bottom: 26px;
         }
-        h1 {
-            font-size: 2.5em;
-            text-align: center;
-            margin-bottom: 0.2em;
-        }
-        .authors {
-            text-align: center;
-            font-size: 1.1em;
-            margin-bottom: 0.5em;
-        }
-        .affiliation {
-            text-align: center;
-            font-size: 1em;
-            color: #555;
-            margin-bottom: 2em;
-        }
-        .links {
-            text-align: center;
-            margin-bottom: 3em;
-        }
+        h1, h2, h3 { line-height: 1.25; margin-top: 0; }
+        h1 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); margin-bottom: 12px; }
+        h2 { font-size: 1.6rem; margin: 22px 0 12px; }
+        h3 { font-size: 1.14rem; margin: 16px 0 8px; }
+        .subtitle { font-size: 1.12rem; color: var(--muted); margin-top: 0; }
+        .authors { margin: 0; font-size: 1.03rem; }
+        .affiliation { margin: 4px 0 18px; color: var(--muted); }
+        .links { display: flex; flex-wrap: wrap; gap: 10px; }
         .links a {
-            display: inline-block;
             text-decoration: none;
-            background-color: #007bff;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 5px;
-            margin: 5px;
-            font-weight: bold;
-            transition: background-color 0.2s;
+            background: var(--primary);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 9px;
+            font-weight: 600;
+            font-size: 0.95rem;
         }
-        .links a:hover {
-            background-color: #0056b3;
+        .links a.secondary { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+
+        .section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 26px;
+            margin-top: 18px;
         }
-        figure {
-            margin: 2em 0;
-            text-align: center;
+        .lead {
+            background: var(--accent);
+            border-left: 4px solid var(--primary);
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin: 14px 0;
         }
+        .note {
+            color: var(--muted);
+            font-size: 0.96rem;
+            margin-top: 6px;
+        }
+        .grid { display: grid; gap: 14px; }
+        .grid.two { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+        .card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            background: #fff;
+        }
+        ul { margin-top: 8px; }
+        figure { margin: 20px 0 8px; text-align: center; }
         img {
             max-width: 100%;
             height: auto;
-            border: 1px solid #ddd;
-            border-radius: 4px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #fff;
         }
         figcaption {
-            margin-top: 0.8em;
-            font-style: italic;
-            color: #666;
-            font-size: 0.9em;
-        }
-        p, li {
-            font-size: 1.05em;
-        }
-        .section {
-            margin-bottom: 3em;
-        }
-        .highlight {
-            background-color: #e7f3ff;
-            border-left: 4px solid #007bff;
-            padding: 1em 1.5em;
-            margin: 1.5em 0;
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 0.95rem;
+            text-align: left;
         }
         pre {
-            background-color: #f4f4f4;
-            border: 1px solid #ddd;
-            padding: 1em;
-            overflow-x: auto;
-            border-radius: 4px;
-        }
-        code {
-            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+            background: #0e1220;
+            color: #f5f7ff;
+            padding: 14px;
+            border-radius: 10px;
+            overflow: auto;
+            font-size: 0.9rem;
         }
     </style>
 </head>
 <body>
-
     <div class="container">
-
-        <header>
+        <header class="hero">
             <h1>Artifacts and Attention Sinks: Structured Approximations for Efficient Vision Transformers</h1>
-            <p class="authors">
-                Andrew Lu, Wentinn Liao, Liuhui Wang, Huzheng Yang, Jianbo Shi
-            </p>
-            <p class="affiliation">
-                University of Pennsylvania
-            </p>
+            <p class="subtitle">We present a continuous story: attention sinking and massive activations are a real transformer phenomenon; deeper analysis reveals artifact tokens; their shared dynamics naturally suggest both compression and denoising.</p>
+            <p class="authors">Andrew Lu, Wentinn Liao, Liuhui Wang, Huzheng Yang, Jianbo Shi</p>
+            <p class="affiliation">University of Pennsylvania</p>
             <div class="links">
-                <a href="#">[ Paper ]</a>
-                <a href="#">[ Code ]</a>
-                <a href="#citation">[ BibTeX ]</a>
+                <a href="https://arxiv.org/abs/2507.16018" target="_blank" rel="noopener noreferrer">Paper (arXiv)</a>
+                <a href="#story" class="secondary">Story</a>
+                <a href="#fna" class="secondary">FNA</a>
+                <a href="#denoising-results" class="secondary">Denoising Results</a>
+                <a href="#citation" class="secondary">BibTeX</a>
             </div>
         </header>
 
-        <main>
-            <figure>
-                <img src="./static/images/dino_clip_artifact_masking.png" alt="Visualization of sink token masking">
-                <figcaption>
-                    <b>Figure 1:</b> Visualizations of sink token masks applied to features in CLIP and DINOv2. Masking these tokens, which act as attention sinks, helps to denoise features and emphasize regions of interest without any additional training.
-                </figcaption>
-            </figure>
+        <section class="section" id="story">
+            <h2>From Attention Sinks to Practical Methods</h2>
+            <p>In large vision transformers, later layers do not behave like uniformly dense attention systems. Instead, many tokens route attention to a small set of high-activation tokens. These high-norm tokens act as attention sinks, receiving disproportionate incoming attention and strongly shaping information flow.</p>
+            <div class="lead"><strong>Main empirical observation:</strong> the attention map is structured around a few dominant routing tokens, which means the model's effective communication pattern is much lower complexity than full quadratic attention suggests.</div>
 
-            <section id="abstract" class="section">
-                <h2>Abstract</h2>
-                <p>
-                    Vision transformers have emerged as a powerful tool across a wide range of applications, yet their inner workings remain only partially understood. In this work, we examine the phenomenon of massive tokens—tokens with exceptionally high activation norms that act as attention sinks—and artifact tokens that emerge as a byproduct during inference. Our analysis reveals that these tokens mutually suppress one another through the attention mechanism, playing a critical role in regulating information flow within the network. Leveraging these insights, we introduce <strong>Fast Nyström Attention (FNA)</strong>, a training-free method that approximates self-attention in linear time and space by exploiting the structured patterns formed by massive and artifact tokens. Additionally, we propose a masking strategy to mitigate noise from these tokens, yielding modest performance gains at virtually no cost. We evaluate our approach on popular pretrained vision backbones and demonstrate competitive performance on retrieval, classification, segmentation, and visual question answering (VQA), all while reducing computational overhead.
-                </p>
-            </section>
+            <p>When we probe further, we find that these dominant sinks are not the whole story. A second token group—artifact tokens—can remain suppressed while sinks are active, but quickly become dominant when the current sinks are removed. This reveals a competitive and redundant dynamic: massive and artifact tokens trade sink responsibility depending on context.</p>
 
-            <section id="phenomenon" class="section">
-                <h2>The Phenomenon: Massive Tokens and Attention Sinks</h2>
-                <p>
-                    In large vision transformers like CLIP and DINOv2, we observe that a small subset of tokens develop exceptionally high activation norms in the middle-to-late layers. These <strong>"massive tokens"</strong> act as <strong>"attention sinks,"</strong> attracting a disproportionate amount of attention from all other tokens in the sequence. This creates a highly structured but low-rank attention pattern.
-                </p>
-                <p>
-                    Furthermore, we identify <strong>"artifact tokens,"</strong> a dormant set of tokens that can become massive if the original massive tokens are removed. This reveals a built-in redundancy mechanism where the model can dynamically assign the role of an attention sink. While critical for information flow, these sink tokens can also introduce noise and hinder the model's performance on downstream tasks.
-                </p>
-                <figure>
-                    <img src="./static/images/attention_iterative_removal_padded.pdf" alt="Attention matrix visualization">
-                    <figcaption>
-                        <b>Figure 2:</b> Attention matrices from CLIP ViT L-14. In later layers (11-13), massive tokens (MA) emerge and become attention sinks, attracting a large proportion of attention from all other tokens (CLS, Artifact, and Normal).
-                    </figcaption>
-                </figure>
-            </section>
-            
-            <section id="fna" class="section">
-                <h2>Our Solution: Fast Nyström Attention (FNA)</h2>
-                <div class="highlight">
-                    <p>
-                        <strong>Fast Nyström Attention (FNA)</strong> is a training-free, drop-in replacement for standard self-attention that achieves linear time and space complexity by exploiting the structure of attention sinks.
-                    </p>
+            <div class="grid two">
+                <div class="card">
+                    <h3>How to identify massive activation tokens</h3>
+                    <ul>
+                        <li>Compute token feature norm per layer: ||x<sub>l,i</sub>||<sub>2</sub>.</li>
+                        <li>Compute incoming attention mass: Σ<sub>h,q</sub> A<sub>l,h</sub>[q,i].</li>
+                        <li>Mark tokens high in both metrics (threshold or top percentile).</li>
+                    </ul>
                 </div>
-                <p>
-                    The emergence of attention sinks creates a low-rank structure in the attention matrix. This suggests that the full quadratic attention computation is redundant. FNA leverages this by approximating the attention matrix using the Nyström method. Instead of random sampling, we use a more structured approach:
-                </p>
-                <ul>
-                    <li>We identify a small set of "landmark" tokens to form the basis of our approximation.</li>
-                    <li>We use <strong>Farthest Point Sampling (FPS)</strong> to select these landmarks. FPS naturally picks out statistical outliers, which include the massive and artifact tokens, without needing to explicitly detect them.</li>
-                    <li>By guaranteeing the inclusion of the [CLS] token, we preserve global context while capturing the most influential local interactions dominated by sink tokens.</li>
-                </ul>
-                <p>
-                    This approach allows FNA to significantly reduce computational and memory overhead, making vision transformers more efficient for long sequences, without requiring any model retraining.
-                </p>
-                <figure>
-                    <img src="./static/images/fp16_attention_timing_plot.pdf" alt="FNA performance comparison">
-                    <figcaption>
-                        <b>Figure 3:</b> FNA outperforms other linear attention methods in inference speed and scales much more favorably than standard quadratic attention (e.g., FlashAttention) for long sequences.
-                    </figcaption>
-                </figure>
-                <figure>
-                    <img src="./static/images/llava_vqa_bert_f1.pdf" alt="FNA performance comparison">
-                    <figcaption>
-                        <b>Figure 4:</b> BERTScore and generation speed on COCO VQA for different configurations of FNA applied to LLaVA-NeXT-7B. Each color represents a LLaVA model with FNA applied on the causal attention to image tokens at the specified span of layers. Spot size represent FNA sample sizes ranging from 16 to 512 tokens out of ~2500 image tokens. .
-                    </figcaption>
-                </figure>
-            </section>
-            
-            <section id="masking" class="section">
-                <h2>Performance Gains Through Strategic Masking</h2>
-                <p>
-                    Beyond improving efficiency, we can also boost model performance by addressing the noise introduced by sink tokens. In the final layers, these tokens can "sink" attention away from more meaningful image features, hindering the [CLS] token's ability to aggregate a complete global representation.
-                </p>
-                <p>
-                    We propose a simple, training-free masking strategy: after the sink tokens have formed, we detect them and replace their features with those of nearby normal tokens in the final layers. This "denoising" step rebalances the attention distribution, allowing the model to focus on more informative parts of the image. As shown in our experiments, this leads to consistent performance improvements across retrieval, classification, and segmentation tasks.
-                </p>
-                 <figure>
-                    <!-- FIGURE PLACEHOLDER: Insert Table 5 results from your paper here -->
-                    <img src="https://via.placeholder.com/800x200.png?text=Table+5:+Performance+Gains+from+Masking" alt="Table of results from masking">
-                    <figcaption>
-                        <b>Table 1 Results:</b> Masking sink tokens in the final layers of CLIP ViT L-14 consistently improves zero-shot retrieval performance on COCO and Flickr30k.
-                    </figcaption>
-                </figure>
-            </section>
+                <div class="card">
+                    <h3>How to identify artifact tokens</h3>
+                    <ul>
+                        <li>Mask or remove currently detected massive tokens.</li>
+                        <li>Rerun forward computation.</li>
+                        <li>Tokens that newly become high-norm/high-attention are artifact tokens.</li>
+                    </ul>
+                </div>
+            </div>
 
+            <pre><code>Detection sketch (layer l):
+1) norm_i = ||x_{l,i}||_2
+2) in_attn_i = sum_{h,q} A_{l,h}[q, i]
+3) massive = high(norm_i) ∩ high(in_attn_i)
+4) remove massive; rerun
+5) artifact = newly high(norm_i) ∩ high(in_attn_i)</code></pre>
+            <p class="note">In practice, percentile thresholds (e.g., top 1–2%) work well across different backbones.</p>
 
-            <section id="citation" class="section">
-                <h2>Citation</h2>
-                <p>If you find our work useful, please consider citing our paper:</p>
-                <pre><code>@article{lu2025artifacts,
-      title={Artifacts and Attention Sinks: Structured Approximations for Efficient Vision Transformers},
-      author={Lu, Andrew and Liao, Wentinn and Wang, Liuhui and Yang, Huzheng and Shi, Jianbo},
-      journal={arXiv preprint arXiv:2507.16018},
-      year={2025},
-      url={https://arxiv.org/abs/2507.16018}
+            <p>These dynamics explain both the benefit and the risk of sink behavior. On one hand, sinks provide a compact routing backbone; on the other, over-concentration can suppress semantically useful tokens and introduce noise. This directly motivates two interventions: compress attention by exploiting structured routing, and denoise late layers by mitigating sink/artifact over-dominance.</p>
+
+            <figure>
+                <img src="./static/images/attention_iterative_removal_padded.pdf" alt="Attention sinking and iterative removal dynamics">
+                <figcaption><strong>Paper figure reference:</strong> Iterative-removal analysis shows sink concentration and role transfer between massive and artifact tokens.</figcaption>
+            </figure>
+            <figure>
+                <img src="./static/images/dino_clip_artifact_masking.png" alt="Sink and artifact token masking visualizations">
+                <figcaption><strong>Paper figure reference:</strong> Masking visualizations in CLIP and DINOv2 illustrate where sink/artifact tokens affect representation quality.</figcaption>
+            </figure>
+        </section>
+
+        <section class="section" id="fna">
+            <h2>Fast Nyström Attention (FNA)</h2>
+            <p>FNA is a training-free, drop-in attention approximation derived from the structure above. Since sink-dominated attention is not fully dense, FNA selects a compact set of landmark tokens (via FPS) and reconstructs attention from these representative interactions.</p>
+            <ul>
+                <li><strong>Landmark selection:</strong> FPS naturally captures diverse and outlier tokens, including sink-like tokens.</li>
+                <li><strong>Stability:</strong> [CLS] can be forced as a landmark to preserve global context.</li>
+                <li><strong>Compute profile:</strong> reduces runtime and memory pressure from quadratic behavior toward near-linear scaling.</li>
+            </ul>
+            <figure>
+                <img src="./static/images/fp16_attention_timing_plot.pdf" alt="FNA timing comparison">
+                <figcaption><strong>Paper figure reference:</strong> FNA scaling compared with standard quadratic attention.</figcaption>
+            </figure>
+        </section>
+
+        <section class="section" id="denoising-results">
+            <h2>Denoising Improvements from the Same Token Dynamics</h2>
+            <p>The same analysis also motivates denoising: in late layers, replacing or masking sink/artifact-heavy tokens can redistribute attention toward informative regions. In experiments, this consistently improves downstream quality while adding little overhead.</p>
+            <div class="grid two">
+                <div class="card">
+                    <h3>Where to insert final paper result</h3>
+                    <p>Replace the placeholder below with your final denoising table/plot (retrieval/classification gains).</p>
+                </div>
+                <div class="card">
+                    <h3>Complementary to FNA</h3>
+                    <p>FNA uses sink structure for efficiency; denoising uses the same structure for representation cleanup.</p>
+                </div>
+            </div>
+            <figure>
+                <img src="https://via.placeholder.com/900x320.png?text=Placeholder:+Denoising+Improvement+Results" alt="Placeholder denoising results">
+                <figcaption><strong>Placeholder:</strong> Replace with paper table/figure showing denoising improvements.</figcaption>
+            </figure>
+            <figure>
+                <img src="./static/images/llava_vqa_bert_f1.pdf" alt="LLaVA speed-quality tradeoff with FNA">
+                <figcaption><strong>Paper figure reference:</strong> LLaVA speed-quality tradeoff with FNA on image-token attention.</figcaption>
+            </figure>
+        </section>
+
+        <section class="section" id="citation">
+            <h2>Citation</h2>
+            <pre><code>@article{lu2025artifacts,
+  title={Artifacts and Attention Sinks: Structured Approximations for Efficient Vision Transformers},
+  author={Lu, Andrew and Liao, Wentinn and Wang, Liuhui and Yang, Huzheng and Shi, Jianbo},
+  journal={arXiv preprint arXiv:2507.16018},
+  year={2025},
+  url={https://arxiv.org/abs/2507.16018}
 }</code></pre>
-            </section>
-        </main>
+        </section>
     </div>
-
 </body>
 </html>
